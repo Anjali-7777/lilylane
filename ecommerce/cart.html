@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lily Lane - Cart</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=WindSong:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:Arial;
+    background:url('hero.jpg') no-repeat center center/cover;
+    min-height:100vh;
+}
+body::before{
+    content:""; position:fixed; inset:0;
+    background:rgba(0,0,0,0.4); z-index:-1;
+}
+/* HEADER */
+#header{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px; background:#e5e9fd;
+}
+.logo{ font-family:'WindSong'; font-size:1.7rem; }
+#navbar{ display:flex; }
+#navbar li{ list-style:none; padding:0 15px; cursor:pointer; }
+#navbar li a{
+    text-decoration:none; color:#3e3d3d; font-size:1rem;
+    font-family:monospace; transition:0.2s;
+}
+#navbar li a:hover{ color:rgb(122,8,122); }
+
+/* GLASS CART CONTAINER */
+.cart-container{
+    margin:50px auto; width:70%; padding:30px;
+    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.2);
+    border-radius:15px;
+}
+h2{
+    font-family:"Major Mono Display";
+    margin-bottom:20px; color:white;
+}
+.cart-item{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 0; border-bottom:1px solid rgba(255,255,255,0.3); color:white;
+}
+/* QTY / REMOVE BUTTONS */
+.qty-btn{
+    background:#fce8fc; color:rgb(122,8,122);
+    border:none; padding:5px 10px; cursor:pointer; margin:2px;
+    border-radius:4px; font-size:1rem;
+}
+.qty-btn:hover{ background:rgb(245,213,245); }
+
+/* TOTAL */
+.total-box{
+    margin-top:20px; font-size:20px; font-weight:bold; color:white;
+}
+
+/* BUY NOW BUTTON */
+.buy-now-btn{
+    display:block; margin:25px auto 0;
+    width:220px; height:52px;
+    background:rgb(122,8,122); color:white;
+    font-family:"Major Mono Display",monospace; font-size:1rem;
+    border:none; border-radius:30px; cursor:pointer;
+    text-align:center; line-height:52px;
+    letter-spacing:1px; transition:background 0.3s;
+    text-decoration:none;
+}
+.buy-now-btn:hover{ background:rgb(90,5,90); }
+
+/* EMPTY CART */
+.empty{ color:white; text-align:center; font-size:18px; }
+
+/* CONTINUE SHOPPING */
+.continue-link{
+    display:inline-block; margin-top:15px;
+    color:rgba(255,255,255,0.8); font-family:monospace;
+    text-decoration:underline; cursor:pointer; font-size:0.9rem;
+}
+.continue-link:hover{ color:white; }
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+<section id="header">
+    <div class="logo">Lily Lane</div>
+    <ul id="navbar">
+        <li><a onclick="goHome()">Home</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="order_history.html">Orders</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a>Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+        <li><a onclick="logout()">Logout</a></li>
+    </ul>
+</section>
+
+<!-- CART -->
+<div class="cart-container">
+    <h2>Your Cart</h2>
+
+    <div id="cart-items"></div>
+    <div class="total-box" id="total"></div>
+    <div id="buy-section" style="display:none;">
+        <a class="buy-now-btn" onclick="buyNow()">BUY NOW</a>
+        <span class="continue-link" onclick="goHome()">← Continue Shopping</span>
+    </div>
+</div>
+
+<script>
+function loadCart(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let html = "";
+    let total = 0;
+
+    if(cart.length === 0){
+        document.getElementById("cart-items").innerHTML =
+            "<p class='empty'>Your cart is empty.<br><a class='continue-link' onclick='goHome()'>Start shopping →</a></p>";
+        document.getElementById("total").innerText = "";
+        document.getElementById("buy-section").style.display = "none";
+        updateCartCount();
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+        html += `
+        <div class="cart-item">
+            <div>${item.name} — ₹${item.price}</div>
+            <div>
+                <button class="qty-btn" onclick="changeQty(${index},-1)">−</button>
+                ${item.quantity}
+                <button class="qty-btn" onclick="changeQty(${index},1)">+</button>
+                <button class="qty-btn" onclick="removeItem(${index})">✕</button>
+            </div>
+        </div>`;
+    });
+
+    document.getElementById("cart-items").innerHTML = html;
+    document.getElementById("total").innerText = "Total  ₹" + total.toFixed(2);
+    document.getElementById("buy-section").style.display = "block";
+    updateCartCount();
+}
+
+function changeQty(index, change){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart[index].quantity += change;
+    if(cart[index].quantity <= 0) cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+}
+
+function removeItem(index){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+}
+
+function updateCartCount(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let count = cart.reduce((s, i) => s + i.quantity, 0);
+    document.getElementById("cart-count").innerText = count;
+}
+
+function goHome(){ window.location.href = "ecommerce.html"; }
+
+function logout(){
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+
+/* BUY NOW — saves to order history and shows confirmation */
+function buyNow(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    if(cart.length === 0){ alert("Your cart is empty!"); return; }
+
+    // Save order to history
+    const orders = JSON.parse(localStorage.getItem("orderHistory") || "[]");
+    const total  = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+    const now    = new Date();
+    const dateStr = now.toLocaleDateString("en-IN", { day:"2-digit", month:"short", year:"numeric" })
+                  + " at " + now.toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit" });
+    orders.push({
+        id:    String(Date.now()).slice(-6),
+        date:  dateStr,
+        items: cart.map(i => ({ name:i.name, price:i.price, quantity:i.quantity })),
+        total: total
+    });
+    localStorage.setItem("orderHistory", JSON.stringify(orders));
+
+    localStorage.removeItem("cart");
+    document.getElementById("cart-items").innerHTML = `
+        <div style="text-align:center;padding:30px;">
+            <p style="font-size:2rem;">🌸</p>
+            <p style="color:white;font-family:'Major Mono Display',monospace;font-size:1.2rem;margin-top:10px;">
+                Order Placed Successfully!
+            </p>
+            <p style="color:rgba(255,255,255,0.8);margin-top:8px;font-family:monospace;">
+                Thank you for shopping with Lily Lane. Your flowers are on their way!
+            </p>
+            <a href="order_history.html" style="display:inline-block;margin-top:18px;background:rgb(122,8,122);color:white;padding:10px 24px;border-radius:20px;font-family:monospace;text-decoration:none;">View Order History</a>
+        </div>`;
+    document.getElementById("total").innerText = "";
+    document.getElementById("buy-section").style.display = "none";
+    updateCartCount();
+}
+
+loadCart();
+</script>
+
+</body>
+</html>

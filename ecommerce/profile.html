@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lily Lane — Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=WindSong:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap');
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+    font-family: Arial, sans-serif;
+    background: url('hero.jpg') no-repeat center center/cover;
+    min-height: 100vh;
+}
+body::before{
+    content:""; position:fixed; inset:0;
+    background: rgba(0,0,0,0.45); z-index:-1;
+}
+
+/* ===== HEADER ===== */
+#header{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 15px; background-color:#e5e9fd;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    position:sticky; top:0; z-index:999;
+}
+.logo{ font-family:'WindSong',serif; color:#000; font-size:1.7rem; margin-left:10px; }
+#navbar{ display:flex; align-items:center; }
+#navbar li{ list-style:none; padding:0 18px; }
+#navbar li a{
+    color:#3e3d3d; font-size:1.2rem; text-decoration:none; transition:0.3s ease;
+}
+#navbar li a:hover{ color:black; text-decoration:underline; }
+#navbar li a.active{ color:rgb(122,8,122); }
+.profile-wrapper{
+    position:relative; display:flex; align-items:center; gap:6px; cursor:pointer;
+}
+.profile-wrapper .username-label{
+    font-size:0.85rem; color:#3e3d3d; font-family:monospace;
+    max-width:80px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.dropdown-menu{
+    display:none; position:absolute; top:38px; right:0;
+    background-color:#e5e9fd; border-radius:10px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.12); min-width:170px;
+    z-index:9999; overflow:hidden;
+}
+.dropdown-menu.open{ display:block; }
+.dropdown-menu a{
+    display:block; padding:12px 18px; font-size:0.95rem; font-family:monospace;
+    color:#3e3d3d; text-decoration:none;
+    border-bottom:1px solid rgba(0,0,0,0.06); transition:background 0.2s;
+}
+.dropdown-menu a:last-child{ border-bottom:none; }
+.dropdown-menu a:hover{ background-color:#d0d6f9; color:rgb(122,8,122); }
+#mobile{ display:none; align-items:center; }
+
+/* ===== PAGE WRAPPER ===== */
+.page-wrapper{
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 0 20px 60px;
+}
+
+/* ===== GLASS CARD ===== */
+.glass-card{
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.18);
+    border-radius: 18px;
+    padding: 35px 40px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title{
+    font-family:"Major Mono Display", monospace;
+    font-size: 1.4rem;
+    color: white;
+    margin-bottom: 22px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(252,232,252,0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-title i{ color: rgb(252,200,252); font-size:1.2rem; }
+
+/* ===== FORM GRID ===== */
+.form-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+.form-group{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.form-group.full{ grid-column: 1 / -1; }
+.form-group label{
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.75);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.form-group input, .form-group textarea{
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: white;
+    font-size: 1rem;
+    font-family: Arial, sans-serif;
+    outline: none;
+    transition: border 0.2s;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder{
+    color: rgba(255,255,255,0.45);
+}
+.form-group input:focus, .form-group textarea:focus{
+    border-color: rgba(252,232,252,0.8);
+    background: rgba(255,255,255,0.22);
+}
+.form-group textarea{
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ===== FRIEND CARD ===== */
+.friend-list{ display:flex; flex-direction:column; gap:14px; }
+.friend-card{
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.friend-info{ color:white; font-family:monospace; }
+.friend-info .fname{ font-size:1rem; font-weight:600; }
+.friend-info .fphone{ font-size:0.85rem; color:rgba(255,255,255,0.7); margin-top:3px; }
+.remove-btn{
+    background: rgba(255,100,100,0.25);
+    color: #ffaaaa;
+    border: 1px solid rgba(255,100,100,0.4);
+    border-radius: 8px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+.remove-btn:hover{ background: rgba(255,100,100,0.45); }
+
+/* ADD FRIEND INLINE FORM */
+.add-friend-row{
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: end;
+}
+.add-friend-row input{
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: white;
+    font-size:0.95rem;
+    outline:none;
+}
+.add-friend-row input::placeholder{ color:rgba(255,255,255,0.45); }
+.add-friend-row input:focus{
+    border-color:rgba(252,232,252,0.8);
+    background:rgba(255,255,255,0.22);
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary{
+    background: rgb(122,8,122);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-family: "Major Mono Display", monospace;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    letter-spacing: 0.5px;
+}
+.btn-primary:hover{ background: rgb(90,5,90); }
+.btn-secondary{
+    background: rgba(122,8,122,0.3);
+    color: rgb(252,200,252);
+    border: 1px solid rgba(252,200,252,0.5);
+    border-radius: 25px;
+    padding: 10px 22px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    white-space: nowrap;
+}
+.btn-secondary:hover{ background: rgba(122,8,122,0.5); }
+
+.save-row{
+    display:flex; justify-content:flex-end; margin-top:24px;
+}
+
+/* ===== TOAST ===== */
+.toast{
+    position: fixed; bottom:30px; right:30px;
+    background: rgb(122,8,122); color:white;
+    padding: 14px 24px; border-radius:10px;
+    font-family:monospace; font-size:0.95rem;
+    opacity:0; pointer-events:none;
+    transition: opacity 0.4s;
+    z-index: 9999;
+}
+.toast.show{ opacity:1; }
+
+/* ===== AVATAR ===== */
+.avatar-row{
+    display:flex; align-items:center; gap:22px; margin-bottom:22px;
+}
+.avatar-circle{
+    width:72px; height:72px; border-radius:50%;
+    background: linear-gradient(135deg, rgb(122,8,122), rgb(200,100,200));
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem; color:white; font-family:"Major Mono Display",monospace;
+    flex-shrink:0;
+}
+.avatar-name{
+    font-family:'WindSong',serif; color:white; font-size:2rem;
+}
+.avatar-email{
+    font-family:monospace; color:rgba(255,255,255,0.65); font-size:0.9rem;
+}
+
+@media(max-width:700px){
+    .form-grid{ grid-template-columns:1fr; }
+    .add-friend-row{ grid-template-columns:1fr; }
+    .glass-card{ padding:22px 18px; }
+    #navbar{
+        display:flex; flex-direction:column; align-items:flex-start;
+        position:fixed; top:0; right:-300px; height:100vh;
+        background-color:#e3e6f3; box-shadow:0 40px 60px rgba(0,0,0,0.1);
+        padding:80px 0 0 10px; transition:0.3s;
+    }
+    #navbar.act{ right:0; }
+    #mobile{ display:flex; align-items:center; }
+    #mobile i{ font-size:24px; color:black; padding:20px; }
+}
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<section id="header">
+    <h3 class="logo">Lily lane</h3>
+    <div>
+        <ul id="navbar">
+            <li><a href="ecommerce.html"><i class="fa-solid fa-house"></i></a></li>
+            <li><a href="product.html"><i class="fa-solid fa-store"></i></a></li>
+            <li><a href="order_history.html"><i class="fa-solid fa-clock-rotate-left"></i></a></li>
+            <li>
+                <a onclick="goToCart()" style="cursor:pointer;">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    (<span id="cart-count">0</span>)
+                </a>
+            </li>
+            <li>
+                <div class="profile-wrapper" onclick="toggleDropdown(event)">
+                    <i class="fa-solid fa-user"></i>
+                    <span class="username-label" id="username-display"></span>
+                    <div class="dropdown-menu" id="profileDropdown">
+                        <a href="profile.html" class="active"><i class="fa-solid fa-circle-user" style="margin-right:7px;"></i>Profile Info</a>
+                        <a href="order_history.html"><i class="fa-solid fa-clock-rotate-left" style="margin-right:7px;"></i>Order History</a>
+                        <a onclick="logout()" style="cursor:pointer;"><i class="fa-solid fa-right-from-bracket" style="margin-right:7px;"></i>Logout</a>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div id="mobile">
+        <a href="ecommerce.html"><i class="fa-solid fa-bag-shopping"></i></a>
+        <i id="bar" class="fas fa-outdent"></i>
+    </div>
+</section>
+
+<!-- ===== CONTENT ===== -->
+<div class="page-wrapper">
+
+    <!-- AVATAR + GREETING -->
+    <div class="glass-card">
+        <div class="avatar-row">
+            <div class="avatar-circle" id="avatarInitial">?</div>
+            <div>
+                <div class="avatar-name" id="avatarName">Your Profile</div>
+                <div class="avatar-email" id="avatarEmail"></div>
+            </div>
+        </div>
+
+        <!-- PROFILE FORM -->
+        <div class="section-title"><i class="fa-solid fa-circle-user"></i>Personal Information</div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="profileName" placeholder="Your name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="profileEmail" placeholder="you@email.com">
+            </div>
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input type="tel" id="profilePhone" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" id="profileCity" placeholder="City">
+            </div>
+            <div class="form-group full">
+                <label>Delivery Address</label>
+                <textarea id="profileAddress" placeholder="Full delivery address…"></textarea>
+            </div>
+        </div>
+        <div class="save-row">
+            <button class="btn-primary" onclick="saveProfile()">
+                <i class="fa-solid fa-floppy-disk" style="margin-right:7px;"></i>Save Profile
+            </button>
+        </div>
+    </div>
+
+    <!-- FRIENDS SECTION -->
+    <div class="glass-card">
+        <div class="section-title"><i class="fa-solid fa-users"></i>Friends (Send Flowers To)</div>
+        <div class="friend-list" id="friendList">
+            <!-- rendered by JS -->
+        </div>
+        <div class="add-friend-row">
+            <input type="text" id="friendName" placeholder="Friend's name">
+            <input type="tel" id="friendPhone" placeholder="Contact number">
+            <button class="btn-secondary" onclick="addFriend()">
+                <i class="fa-solid fa-plus" style="margin-right:5px;"></i>Add
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== INIT ===== */
+window.addEventListener("load", function(){
+    if(!localStorage.getItem("user")) { window.location.href = "login.html"; return; }
+    updateCartCount();
+    loadProfile();
+    renderFriends();
+});
+
+/* ===== PROFILE LOAD / SAVE ===== */
+function loadProfile(){
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
+    const profile = JSON.parse(localStorage.getItem("profileExtra") || "{}");
+
+    // Avatar
+    const nameVal = user.name || "";
+    document.getElementById("avatarInitial").textContent = nameVal ? nameVal[0].toUpperCase() : "?";
+    document.getElementById("avatarName").textContent = nameVal || "Your Profile";
+    document.getElementById("avatarEmail").textContent = user.email || "";
+
+    // Form fields
+    document.getElementById("profileName").value    = user.name  || "";
+    document.getElementById("profileEmail").value   = user.email || "";
+    document.getElementById("profilePhone").value   = profile.phone   || user.phone || "";
+    document.getElementById("profileCity").value    = profile.city    || "";
+    document.getElementById("profileAddress").value = profile.address || "";
+
+    // Show username in header
+    const label = document.getElementById("username-display");
+    if(label) label.textContent = nameVal;
+}
+
+function saveProfile(){
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
+    user.name  = document.getElementById("profileName").value.trim();
+    user.email = document.getElementById("profileEmail").value.trim();
+    localStorage.setItem("user", JSON.stringify(user));
+
+    const profile = {
+        phone:   document.getElementById("profilePhone").value.trim(),
+        city:    document.getElementById("profileCity").value.trim(),
+        address: document.getElementById("profileAddress").value.trim()
+    };
+    localStorage.setItem("profileExtra", JSON.stringify(profile));
+
+    // Refresh avatar
+    document.getElementById("avatarInitial").textContent = user.name ? user.name[0].toUpperCase() : "?";
+    document.getElementById("avatarName").textContent    = user.name || "Your Profile";
+    document.getElementById("avatarEmail").textContent   = user.email || "";
+    const label = document.getElementById("username-display");
+    if(label) label.textContent = user.name || "";
+
+    showToast("Profile saved! 🌸");
+}
+
+/* ===== FRIENDS ===== */
+function getFriends(){ return JSON.parse(localStorage.getItem("friends") || "[]"); }
+function saveFriends(f){ localStorage.setItem("friends", JSON.stringify(f)); }
+
+function renderFriends(){
+    const friends = getFriends();
+    const list = document.getElementById("friendList");
+    if(friends.length === 0){
+        list.innerHTML = `<p style="color:rgba(255,255,255,0.55);font-family:monospace;font-size:0.9rem;">No friends added yet. Add one below!</p>`;
+        return;
+    }
+    list.innerHTML = friends.map((f, i) => `
+        <div class="friend-card">
+            <div class="friend-info">
+                <div class="fname"><i class="fa-solid fa-user" style="margin-right:8px;opacity:0.7;"></i>${escHtml(f.name)}</div>
+                <div class="fphone"><i class="fa-solid fa-phone" style="margin-right:8px;opacity:0.6;"></i>${escHtml(f.phone)}</div>
+            </div>
+            <button class="remove-btn" onclick="removeFriend(${i})">Remove</button>
+        </div>
+    `).join("");
+}
+
+function addFriend(){
+    const name  = document.getElementById("friendName").value.trim();
+    const phone = document.getElementById("friendPhone").value.trim();
+    if(!name || !phone){ showToast("Please enter name and phone"); return; }
+    const friends = getFriends();
+    friends.push({ name, phone });
+    saveFriends(friends);
+    document.getElementById("friendName").value = "";
+    document.getElementById("friendPhone").value = "";
+    renderFriends();
+    showToast("Friend added! 🌼");
+}
+
+function removeFriend(i){
+    const friends = getFriends();
+    friends.splice(i, 1);
+    saveFriends(friends);
+    renderFriends();
+    showToast("Friend removed");
+}
+
+function escHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ===== UTILITIES ===== */
+function showToast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2800);
+}
+function updateCartCount(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let count = cart.reduce((s,i) => s + i.quantity, 0);
+    const el = document.getElementById("cart-count");
+    if(el) el.innerText = count;
+}
+function goToCart(){ window.location.href = "cart.html"; }
+function logout(){ localStorage.removeItem("user"); window.location.href = "login.html"; }
+function toggleDropdown(e){
+    e.stopPropagation();
+    document.getElementById("profileDropdown").classList.toggle("open");
+}
+document.addEventListener("click", function(){
+    const d = document.getElementById("profileDropdown");
+    if(d) d.classList.remove("open");
+});
+
+const bar = document.getElementById("bar");
+const nav = document.getElementById("navbar");
+if(bar) bar.addEventListener("click", () => nav.classList.toggle("act"));
+</script>
+</body>
+</html>

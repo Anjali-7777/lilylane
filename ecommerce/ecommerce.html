@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lily Lane</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=WindSong:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap');
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{ width:100%; }
+#header{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 15px; background-color:#e5e9fd;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1); z-index:999;
+    position:sticky; top:0; left:0;
+}
+.logo{ font-family:'WindSong',serif; color:#000; font-size:1.7rem; margin-left:10px; }
+#navbar{ display:flex; align-items:center; justify-content:center; }
+#navbar li{ list-style:none; padding:0 20px; }
+#navbar li a{
+    color:#3e3d3d; font-size:1.25rem; transition:0.3s ease; text-decoration:none;
+}
+#navbar li a:hover{ color:black; cursor:pointer; text-decoration:underline; }
+#navbar li a.active{ color:rgb(122,8,122); }
+#mobile{ display:none; align-items:center; }
+#hero{ height:90vh; width:100%; box-sizing:border-box; }
+.pic1{
+    width:100%; height:100%;
+    background-image:url(hero.jpg); background-size:cover;
+    background-repeat:no-repeat; opacity:0.7;
+}
+.matter{
+    display:flex; flex-direction:column; justify-content:center;
+    align-items:center; padding-top:200px;
+}
+h1{ font-size:100px; font-family:"Major Mono Display",monospace; color:#000; }
+h2{ padding-top:20px; color:#000; font-size:30px; font-family:'WindSong',serif; }
+button{
+    margin-top:15px; width:200px; height:50px; text-align:center;
+    background-color:white; opacity:0.6; color:#000;
+    font-family:"Major Mono Display",monospace; border:none;
+    cursor:pointer; font-size:1.7rem; font-weight:300;
+}
+button:hover{ opacity:1; }
+#about{ width:100%; }
+.head{
+    padding:40px; text-align:center;
+    font-family:"Major Mono Display",monospace;
+    background-color:#b3bef7; font-size:50px; font-weight:600;
+}
+.ab-section{
+    padding:0 70px 50px; background-color:#b3bef7;
+    display:flex; align-items:center;
+}
+.vid{ width:35%; padding:20px; }
+video{ width:250px; height:250px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+.text{
+    width:65%; text-align:left; color:rgb(68,22,68);
+    font-size:35px; font-weight:400; font-family:'WindSong',serif;
+}
+footer{
+    width:100%; padding:30px; font-size:16px; font-family:monospace;
+    display:flex; justify-content:space-between; align-items:center;
+    background-color:#e5e9fd;
+}
+h4{ padding:10px 0; font-size:20px; }
+.col p{ padding:5px 0; }
+i:hover{ cursor:pointer; }
+.row img{ width:120px; height:40px; margin-top:10px; }
+.image{ margin:10px; width:120px; height:40px; }
+.col2{ display:flex; flex-direction:column; }
+.col2 a{ text-decoration:none; color:black; margin-top:5px; }
+#product .head{ background-color:lemonchiffon; padding-bottom:0; }
+#product{ background-color:lemonchiffon; }
+.product1{
+    background-color:lemonchiffon; padding-bottom:50px;
+    display:flex; justify-content:space-evenly; flex-wrap:wrap;
+}
+.pro{
+    width:20%; min-width:250px; padding:10px 12px;
+    border:1px solid #cce7d0; cursor:pointer;
+    box-shadow:20px 20px 30px rgba(0,0,0,0.02);
+    border-radius:20px; margin:50px 40px 0;
+    position:relative; background-color:white;
+    transition:0.5s ease-in;
+}
+.pro:hover{ box-shadow:20px 20px 30px rgba(0,0,0,0.06); }
+.pro img{ width:220px; height:200px; object-fit:cover; border-radius:20px; }
+.des{ text-align:start; padding:15px 0; margin-bottom:20px; }
+.des span{ color:rgb(122,8,122); font-size:12px; }
+.pro .add-to-cart{
+    position:absolute; bottom:0; left:0; width:100%; padding:5px;
+    background-color:rgb(252,232,252); color:rgb(122,8,122);
+    border-radius:0 0 20px 20px; text-align:center; cursor:pointer;
+    font-size:20px; font-weight:600; font-family:monospace; margin-top:10px;
+}
+.pro:hover .add-to-cart{ background-color:rgb(245,213,245); }
+.view-all-btn{
+    display:block; margin:30px auto 40px; width:220px; height:50px;
+    background-color:rgb(122,8,122); color:white;
+    font-family:"Major Mono Display",monospace; font-size:0.9rem;
+    border:none; border-radius:25px; cursor:pointer;
+    text-align:center; line-height:50px; text-decoration:none;
+    transition:background 0.3s;
+}
+.view-all-btn:hover{ background-color:rgb(90,5,90); opacity:1; }
+/* Dropdown */
+.profile-wrapper{
+    position:relative; display:flex; align-items:center; gap:6px; cursor:pointer;
+}
+.profile-wrapper .username-label{
+    font-size:0.85rem; color:#3e3d3d; font-family:monospace;
+    max-width:80px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.dropdown-menu{
+    display:none; position:absolute; top:38px; right:0;
+    background-color:#e5e9fd; border-radius:10px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.12); min-width:170px;
+    z-index:9999; overflow:hidden; animation:dropIn 0.2s ease;
+}
+.dropdown-menu.open{ display:block; }
+@keyframes dropIn{
+    from{ opacity:0; transform:translateY(-8px); }
+    to  { opacity:1; transform:translateY(0); }
+}
+.dropdown-menu a{
+    display:block; padding:12px 18px; font-size:0.95rem; font-family:monospace;
+    color:#3e3d3d; text-decoration:none;
+    border-bottom:1px solid rgba(0,0,0,0.06); transition:background 0.2s;
+}
+.dropdown-menu a:last-child{ border-bottom:none; }
+.dropdown-menu a:hover{ background-color:#d0d6f9; color:rgb(122,8,122); }
+@media(max-width:799px){
+    #navbar{
+        display:flex; flex-direction:column; align-items:flex-start;
+        justify-content:flex-start; position:fixed; top:0; right:-300px;
+        height:100vh; background-color:#e3e6f3;
+        box-shadow:0 40px 60px rgba(0,0,0,0.1); padding:80px 0 0 10px; transition:0.3s;
+    }
+    #navbar.act{ right:0; }
+    #navbar a{ margin-bottom:25px; }
+    #mobile{ display:flex; align-items:center; }
+    #mobile i{ font-size:24px; color:black; padding:20px; }
+    #hero{ height:70vh; }
+    .matter{ padding-top:50px; }
+    h1{ font-size:50px; }
+    h2{ font-size:20px; }
+    .product1{ flex-wrap:wrap; }
+    .pro{ min-width:250px; margin:20px; }
+    .ab-section{ padding:20px 20px 50px; flex-direction:column; }
+}
+    </style>
+</head>
+<body>
+    <section id="header">
+        <h3 class="logo">Lily lane</h3>
+        <div>
+            <ul id="navbar">
+                <li><a href="ecommerce.html" class="active"><i class="fa-solid fa-house"></i></a></li>
+                <li><a href="order_history.html"><i class="fa-solid fa-clock-rotate-left"></i></a></li>
+            <li><a href="product.html" title="All Products"><i class="fa-solid fa-store"></i></a></li>
+                <li><a onclick="scrollToContact()" style="cursor:pointer;"><i class="fa-solid fa-phone"></i></a></li>
+                <li>
+                    <a onclick="goToCart()" style="cursor:pointer;">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        (<span id="cart-count">0</span>)
+                    </a>
+                </li>
+                <li>
+                    <div class="profile-wrapper" onclick="toggleDropdown(event)">
+                        <i class="fa-solid fa-user"></i>
+                        <span class="username-label" id="username-display"></span>
+                        <div class="dropdown-menu" id="profileDropdown">
+                            <a href="profile.html"><i class="fa-solid fa-circle-user" style="margin-right:7px;"></i>Profile Info</a>
+                            <a href="order_history.html"><i class="fa-solid fa-clock-rotate-left" style="margin-right:7px;"></i>Order History</a>
+                            <a onclick="logout()" style="cursor:pointer;"><i class="fa-solid fa-right-from-bracket" style="margin-right:7px;"></i>Logout</a>
+                            <a href="login.html"><i class="fa-solid fa-arrow-right-to-bracket" style="margin-right:7px;"></i>Login / Signup</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="ecommerce.html"><i class="fa-solid fa-bag-shopping"></i></a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="hero">
+        <div class="pic1">
+            <div class="matter">
+                <h1>Blossom with us</h1>
+                <h2>Discover enchanting blooms for every occasion.</h2>
+                <h2>Fresh, handcrafted arrangements delivered with love.</h2>
+                <button onclick="window.location.href='product.html'">SHOP NOW</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="product">
+        <div class="head">Featured Products
+            <h2>Unleashing the power of Petals</h2>
+        </div>
+        <div class="product1">
+            <div class="pro">
+                <img src="lily.jpg" alt="White Lilies">
+                <div class="des">
+                    <span>White Lilies</span>
+                    <h4>₹25</h4>
+                </div>
+                <div class="add-to-cart" onclick="addToCart('White Lilies', 25)">Add to Cart</div>
+            </div>
+            <div class="pro">
+                <img src="orchids.jpeg" alt="Orchids">
+                <div class="des">
+                    <span>Orchids</span>
+                    <h4>₹20</h4>
+                </div>
+                <div class="add-to-cart" onclick="addToCart('Orchids', 20)">Add to Cart</div>
+            </div>
+            <div class="pro">
+                <img src="tulips.jpeg" alt="Tulips">
+                <div class="des">
+                    <span>Tulips</span>
+                    <h4>₹40</h4>
+                </div>
+                <div class="add-to-cart" onclick="addToCart('Tulips', 40)">Add to Cart</div>
+            </div>
+        </div>
+        <a href="product.html" class="view-all-btn">View All Products</a>
+    </section>
+
+    <section id="about">
+        <div class="head">About Us</div>
+        <div class="ab-section">
+            <div class="vid"><video src="Lily lane.mp4" loop autoplay muted></video></div>
+            <div class="text">
+                <span>We curate exquisite arrangements that capture the essence of every occasion.</span>
+                <span>Our talented team of designers transforms blooms into living poetry, sourcing the freshest flowers to ensure vibrancy and fragrance.</span>
+                <span>Let us be part of your journey, one petal at a time!</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="end">
+        <div class="col">
+            <h3 class="logo">Lily lane</h3>
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> 562 Wellington Road, Street 32, San Francisco</p>
+            <p><strong>Phone:</strong> +01 2222 365 / (+91) 01 2345 6789</p>
+            <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+            <div class="follow">
+                <h4>Follow Us</h4>
+                <div class="icon">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <i class="fa-brands fa-pinterest"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col2">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track my Orders</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="col3">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="app.png" alt="App Store">
+                <img src="google2.png" alt="Google Play">
+            </div>
+            <h4>Secured Payment Gateways</h4>
+            <img src="card.jpg" class="image">
+        </div>
+    </footer>
+
+    <script>
+function addToCart(name, price){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let found = false;
+    for(let i=0; i<cart.length; i++){
+        if(cart[i].name === name){ cart[i].quantity += 1; found = true; break; }
+    }
+    if(!found){ cart.push({ name, price, quantity: 1 }); }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert(name + " added to cart");
+}
+function updateCartCount(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let count = cart.reduce((s,i) => s + i.quantity, 0);
+    let el = document.getElementById("cart-count");
+    if(el) el.innerText = count;
+}
+function goToCart(){ window.location.href = "cart.html"; }
+function logout(){ localStorage.removeItem("user"); window.location.href = "login.html"; }
+function scrollToContact(){ document.querySelector("footer.end").scrollIntoView({ behavior:"smooth" }); }
+function toggleDropdown(e){
+    e.stopPropagation();
+    document.getElementById("profileDropdown").classList.toggle("open");
+}
+document.addEventListener("click", function(){
+    const d = document.getElementById("profileDropdown");
+    if(d) d.classList.remove("open");
+});
+function loadUsername(){
+    const user = localStorage.getItem("user");
+    const label = document.getElementById("username-display");
+    if(user && label){
+        try{ const p = JSON.parse(user); label.textContent = p.name || p.email || user; }
+        catch{ label.textContent = user; }
+    }
+}
+window.addEventListener("load", function(){
+    if(!localStorage.getItem("user")) window.location.href = "login.html";
+    updateCartCount();
+    loadUsername();
+});
+const bar = document.getElementById('bar');
+const nav = document.getElementById('navbar');
+if(bar){ bar.addEventListener('click', () => nav.classList.toggle('act')); }
+    </script>
+</body>
+</html>

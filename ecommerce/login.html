@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lily Lane</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=WindSong:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{width:100%;}
+
+/* LOGIN PAGE */
+.login-page{
+    position:relative;
+    height:100vh;
+    background:url('hero.jpg') no-repeat center center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.login-page::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+}
+.form-box{
+    position:relative;
+    z-index:2;
+    backdrop-filter:blur(8px);
+    background:rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    width:260px;
+}
+.form-box input{
+    width:90%;
+    padding:8px;
+    margin:8px 0;
+}
+.form-box button{
+    padding:8px;
+    margin:5px;
+    background:#fce8fc;
+    color: rgb(122, 8, 122);
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* HEADER */
+#header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    background:#e5e9fd;
+}
+.logo{font-family:'WindSong';font-size:1.7rem;}
+#navbar{display:flex;}
+#navbar li{list-style:none;padding:0 15px;cursor:pointer;}
+
+/* HERO */
+#hero{height:90vh;}
+.pic1{
+    width:100%;
+    height:100%;
+    background:url('hero.jpg') no-repeat center/cover;
+    opacity:0.7;
+}
+.matter{
+    text-align:center;
+    padding-top:200px;
+}
+h1{font-size:70px;font-family:"Major Mono Display";}
+h2{font-family:'WindSong';}
+
+/* PRODUCTS */
+#product{background:lemonchiffon;}
+.head{text-align:center;padding:30px;font-size:40px;}
+.product1{display:flex;flex-wrap:wrap;justify-content:center;}
+.pro{
+    width:250px;
+    margin:20px;
+    padding:10px;
+    background:white;
+    border-radius:15px;
+    text-align:center;
+}
+.pro img{width:100%;height:200px;object-fit:cover;}
+.add-to-cart{
+    background:#fce8fc;
+    color: rgb(122, 8, 122);
+    padding:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* CART */
+#cartPage{display:none;padding:20px;}
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #ccc;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-page" id="loginPage">
+    <div class="form-box">
+        <h2>Login</h2>
+        <input type="text" id="name" placeholder="Name" style="display:none;">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="signup()">Sign Up</button>
+        <button onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div id="mainPage" style="display:none;">
+
+<section id="header">
+    <div class="logo">Lily Lane</div>
+    <ul id="navbar">
+        <li onclick="showShop()">Home</li>
+        <li onclick="showCart()">Cart (<span id="cart-count">0</span>)</li>
+        <li onclick="logout()">Logout</li>
+    </ul>
+</section>
+
+<section id="hero">
+    <div class="pic1">
+        <div class="matter">
+            <h1>LILY LANE</h1>
+            <h2>Bloom with Elegance</h2>
+        </div>
+    </div>
+</section>
+
+<section id="product">
+    <div class="head">Products</div>
+    <div class="product1">
+        <div class="pro">
+            <img src="lily.jpg">
+            <h3>Lily</h3>
+            <p>₹200</p>
+            <div class="add-to-cart" onclick="addToCart('Lily',200)">Add to Cart</div>
+        </div>
+
+        <div class="pro">
+            <img src="tulip.jpg">
+            <h3>Tulip</h3>
+            <p>₹300</p>
+            <div class="add-to-cart" onclick="addToCart('Tulip',300)">Add to Cart</div>
+        </div>
+    </div>
+</section>
+
+<section id="cartPage">
+    <h2>Your Cart</h2>
+    <button onclick="showShop()">Back</button>
+    <div id="cart-items"></div>
+    <h3 id="total"></h3>
+</section>
+
+</div>
+
+<script>
+
+/* LOGIN SYSTEM */
+function signup(){
+    document.getElementById("name").style.display="block";
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+
+    if(name && email && pass){
+        localStorage.setItem("user", JSON.stringify({name,email,pass}));
+        alert("Signup successful");
+    } else {
+        alert("Fill all fields");
+    }
+}
+
+function login(){
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if(user && user.email === email && user.pass === pass){
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("mainPage").style.display="block";
+        updateCartCount();
+    } else {
+        alert("Invalid login");
+    }
+}
+
+function logout(){
+    location.reload();
+}
+
+/* CART */
+function addToCart(name,price){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let item = cart.find(i=>i.name===name);
+
+    if(item) item.quantity++;
+    else cart.push({name,price,quantity:1});
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+}
+
+function updateCartCount(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let count = cart.reduce((s,i)=>s+i.quantity,0);
+    document.getElementById("cart-count").innerText = count;
+}
+
+function showCart(){
+    document.getElementById("cartPage").style.display="block";
+    document.getElementById("product").style.display="none";
+    document.getElementById("hero").style.display="none";
+    loadCart();
+}
+
+function showShop(){
+    document.getElementById("cartPage").style.display="none";
+    document.getElementById("product").style.display="block";
+    document.getElementById("hero").style.display="block";
+}
+
+function loadCart(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let html="", total=0;
+
+    cart.forEach((i,index)=>{
+        total += i.price*i.quantity;
+        html += `
+        <div class="cart-item">
+            ${i.name} ₹${i.price}
+            <div>
+                <button onclick="changeQty(${index},-1)">-</button>
+                ${i.quantity}
+                <button onclick="changeQty(${index},1)">+</button>
+            </div>
+        </div>`;
+    });
+
+    document.getElementById("cart-items").innerHTML = html;
+    document.getElementById("total").innerText = "Total ₹"+total;
+}
+
+function changeQty(i,c){
+    let cart = JSON.parse(localStorage.getItem("cart"));
+    cart[i].quantity += c;
+
+    if(cart[i].quantity <= 0) cart.splice(i,1);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+    updateCartCount();
+}
+
+
+/* SIGNUP */
+function signup(){
+    document.getElementById("name").style.display="block";
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+
+    if(name && email && pass){
+        localStorage.setItem("user", JSON.stringify({name,email,pass}));
+
+        alert("Signup successful");
+
+        // ✅ REDIRECT TO ECOMMERCE PAGE
+        window.location.href = "ecommerce.html";
+    } else {
+        alert("Please fill all fields");
+    }
+}
+
+/* LOGIN */
+function login(){
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if(user && user.email === email && user.pass === pass){
+
+        alert("Login successful");
+
+        // ✅ REDIRECT TO ECOMMERCE PAGE
+        window.location.href = "ecommerce.html";
+
+    } else {
+        alert("Invalid login");
+    }
+}
+
+
+
+</script>
+
+</body>
+</html>
